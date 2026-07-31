@@ -75,3 +75,20 @@
       const lines = document.querySelector('.hero-bg-lines');
       if (lines) lines.style.transform = `translateY(${window.scrollY * 0.3}px)`;
     });
+
+    // ── MOBILE MENU ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+      // Close menu when clicking a link
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('active');
+        });
+      });
+    }
